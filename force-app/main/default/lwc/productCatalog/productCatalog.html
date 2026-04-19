@@ -1,0 +1,26 @@
+<template>
+    <lightning-card title="E-Commerce Catalog">
+        <div class="slds-p-horizontal_small slds-p-top_small">
+            <p><strong>Products shown:</strong> {filteredProductCount}</p>
+            <p><strong>Items in cart:</strong> {cartItemCount}</p>
+            <template lwc:if={lastAddedProductName}>
+                <p><strong>Last added:</strong> {lastAddedProductName}</p>
+            </template>
+        </div>
+
+        <c-search-bar onsearch={handleSearch}></c-search-bar>
+
+        <c-product-list 
+            products={filteredProducts}
+            onaddtocart={handleAddToCart}>
+        </c-product-list>
+        <template lwc:if={filteredProductCount}>
+        </template>
+        <template lwc:else>
+            <p class="slds-p-horizontal_small slds-p-vertical_x-small">No products match your search.</p>
+        </template>
+
+        <c-cart items={cartItems} total={totalPrice}></c-cart>
+
+    </lightning-card>
+</template>

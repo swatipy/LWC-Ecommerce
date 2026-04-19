@@ -1,0 +1,10 @@
+<template>
+    <div class="slds-grid slds-wrap">
+        <template for:each={products} for:item="product">
+            <c-product-card 
+                key={product.id}
+                product={product}>
+            </c-product-card>
+        </template>
+    </div>
+</template>

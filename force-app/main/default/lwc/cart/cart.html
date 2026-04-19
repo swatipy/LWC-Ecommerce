@@ -1,0 +1,9 @@
+<template>
+    <lightning-card title="Cart">
+        <template for:each={items} for:item="item">
+            <p key={item.id}>{item.name} - ${item.price}</p>
+        </template>
+
+        <h2>Total: ${total}</h2>
+    </lightning-card>
+</template>
